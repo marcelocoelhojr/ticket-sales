@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: ticket-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: ticketdb
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  app:
+    image: maven:3.9-eclipse-temurin-21
+    container_name: ticket-app
+    working_dir: /app
+    command: bash -c "mvn compile && mvn spring-boot:run & while true; do sleep 5; mvn compile -q; done"
+    ports:
+      - "4000:4000"
+    depends_on:
+      - postgres
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ticketdb
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: postgres
+    volumes:
+      - .:/app
+      - maven_repo:/root/.m2
+
+volumes:
+  postgres_data:
+  maven_repo:

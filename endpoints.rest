@@ -1,0 +1,74 @@
+### ========================
+### EVENTS
+### ========================
+
+### Criar evento
+POST http://localhost:4000/events
+Content-Type: application/json
+
+{
+  "description": "Show do Metallica",
+  "type": "SHOW",
+  "date": "2026-06-15T20:00:00",
+  "startSales": "2026-03-01T00:00:00",
+  "endSales": "2026-06-14T23:59:59",
+  "price": 250.00
+}
+
+### Listar todos os eventos
+GET http://localhost:4000/events
+
+### Buscar evento por ID
+GET http://localhost:4000/events/{{event_id}}
+
+### Atualizar evento
+PUT http://localhost:4000/events/{{event_id}}
+Content-Type: application/json
+
+{
+  "description": "Show do Metallica - VIP",
+  "type": "SHOW",
+  "date": "2026-06-15T20:00:00",
+  "startSales": "2026-03-01T00:00:00",
+  "endSales": "2026-06-14T23:59:59",
+  "price": 450.00
+}
+
+### Deletar evento
+DELETE http://localhost:4000/events/{{event_id}}
+
+
+### ========================
+### SALES
+### ========================
+
+### Criar venda
+POST http://localhost:4000/sales
+Content-Type: application/json
+
+{
+  "userId": "550e8400-e29b-41d4-a716-446655440000",
+  "eventId": "{{event_id}}"
+}
+
+### Listar todas as vendas
+GET http://localhost:4000/sales
+
+### Buscar venda por ID
+GET http://localhost:4000/sales/{{sale_id}}
+
+### Buscar vendas por usuario
+GET http://localhost:4000/sales/user/550e8400-e29b-41d4-a716-446655440000
+
+### Atualizar status da venda
+PUT http://localhost:4000/sales/{{sale_id}}
+Content-Type: application/json
+
+{
+  "userId": "550e8400-e29b-41d4-a716-446655440000",
+  "eventId": "{{event_id}}",
+  "saleStatus": "PAGO"
+}
+
+### Deletar venda
+DELETE http://localhost:4000/sales/{{sale_id}}
